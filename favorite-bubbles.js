@@ -117,6 +117,11 @@ function setFavoriteHeart(button, active) {
   button.title = active ? 'お気に入りから削除' : 'お気に入りに追加';
 }
 
+// Remove any existing "お気に入り" text and normalize all favorite buttons to an icon-only heart.
+document.querySelectorAll('.favorite-button').forEach(button => {
+  setFavoriteHeart(button, button.classList.contains('active') || button.getAttribute('aria-pressed') === 'true');
+});
+
 const originalToggleCompanyFavorite = toggleCompanyFavorite;
 toggleCompanyFavorite = function(company, button) {
   const wasFavorite = favoriteCompanies.has(getCompanyFavoriteKey(company));
