@@ -68,7 +68,7 @@ bubbleDesignStyle.textContent = `
 `;
 document.head.appendChild(bubbleDesignStyle);
 
-// Keep favorite controls as glossy bubbles with an accessible pop effect.
+// Keep favorite controls as glossy, icon-only bubbles with an accessible pop effect.
 const favoriteBubbleStyle = document.createElement('style');
 favoriteBubbleStyle.textContent = `
   .favorite-button {
@@ -114,6 +114,7 @@ function setFavoriteHeart(button, active) {
   button.classList.toggle('active', active);
   button.setAttribute('aria-pressed', String(active));
   button.setAttribute('aria-label', active ? 'お気に入りから削除' : 'お気に入りに追加');
+  button.title = active ? 'お気に入りから削除' : 'お気に入りに追加';
 }
 
 const originalToggleCompanyFavorite = toggleCompanyFavorite;
