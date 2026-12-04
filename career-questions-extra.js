@@ -1,7 +1,11 @@
 'use strict';
 
-// Load this file after index.html's inline career-chat script.
-// It expands the interview before recommendations are generated.
+// Load the bubble treatment after the inline application has defined its functions.
+const bubbleEnhancement = document.createElement('script');
+bubbleEnhancement.src = './favorite-bubbles.js';
+document.body.appendChild(bubbleEnhancement);
+
+// Expand the interview before recommendations are generated.
 if (Array.isArray(careerQuestions)) {
   const expandedCareerQuestions = [
     {
@@ -59,7 +63,7 @@ if (Array.isArray(careerQuestions)) {
 
     if (needsClarification && currentQuestion && !clarificationQuestions.has(currentQuestion)) {
       const clarification = {
-        text: `もう少しイメージをつかむため、今の回答について具体例を教えてください。いつ・どんな場面でそう感じましたか？そのとき何をして、どうなりましたか？思い当たらない場合は「まだ思いつかない」でも大丈夫です。`,
+        text: `もう少しイメージをつかむため、今の回答について具体例を教えてください。いつ・どんな場面でそう感じましたか？そのとき何をしていましたか？`,
         choices: []
       };
       clarificationQuestions.add(clarification);
