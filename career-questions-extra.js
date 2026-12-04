@@ -63,13 +63,6 @@ if (Array.isArray(careerQuestions)) {
     }
   ];
 
-  const extraChoiceMap = new WeakMap();
-  expandedCareerQuestions.forEach((question, index) => {
-    extraChoiceMap.set(question, index);
-  });
-  careerQuestions.push(...expandedCareerQuestions);
-
-  // Show a fixed set of useful choices even for the original questions.
   const originalFreeChoiceMap = [
     ['頭を使って考える仕事', '手を動かして作る仕事', '人を支える仕事', '地域や社会を支える仕事', '自然や環境に関わる仕事', 'まだわからない'],
     ['地域や社会に貢献する', '安定して続けられる', '挑戦や成長がある', 'チームで協力する', '自分のペースで進める', '収入が高い', 'まだわからない'],
@@ -93,4 +86,6 @@ if (Array.isArray(careerQuestions)) {
   chatInput.disabled = false;
   chatForm.querySelector('button').disabled = false;
   chatInput.placeholder = '自由に回答を入力（選択肢を選ぶこともできます）';
+
+  careerQuestions.push(...expandedCareerQuestions);
 }
