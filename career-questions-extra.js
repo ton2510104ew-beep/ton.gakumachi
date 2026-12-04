@@ -1,5 +1,10 @@
 'use strict';
 
+// Restore the page-wide translucent bubble styling after the inline app loads.
+const bubbleEnhancement = document.createElement('script');
+bubbleEnhancement.src = './favorite-bubbles.js';
+document.body.appendChild(bubbleEnhancement);
+
 // Load this file after index.html's inline career-chat script.
 // It expands the interview and adds choices to every question.
 // A free-text entry remains available for all questions.
